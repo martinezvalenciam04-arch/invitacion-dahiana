@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#030912">
+<title>STARK OS // Invitación para Dahiana</title>
+<style>
+:root{--cyan:#54eaff;--blue:#149dff;--gold:#ffc46a;--red:#ff514e;--green:#8dffbf;--glass:rgba(5,18,31,.72)}
+*{box-sizing:border-box}
+html{min-height:100%;background:#02060c}
+body{margin:0;min-height:100vh;color:#dffaff;background:radial-gradient(ellipse at 50% 45%,#102c43 0,#061321 43%,#01040a 100%);font-family:"Arial Narrow",Arial,sans-serif;overflow-x:hidden}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.scanlines{position:fixed;inset:0;z-index:8;pointer-events:none;opacity:.15;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(80,220,255,.16) 4px,transparent 5px)}
+.vignette{position:fixed;inset:0;z-index:7;pointer-events:none;background:radial-gradient(ellipse,transparent 42%,rgba(0,0,0,.68) 100%)}
+.app{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 16px}
+.hud{position:relative;width:min(1050px,100%);min-height:690px;padding:clamp(18px,4vw,42px);border:1px solid #48dfff66;background:linear-gradient(135deg,rgba(5,20,34,.88),rgba(2,9,18,.82));box-shadow:0 0 45px #00bfff19,inset 0 0 50px #00c8ff0b;clip-path:polygon(0 28px,28px 0,calc(100% - 28px) 0,100% 28px,100% calc(100% - 28px),calc(100% - 28px) 100%,28px 100%,0 calc(100% - 28px));overflow:hidden;transform-style:preserve-3d;transition:transform .18s ease-out}
+.hud:before{content:"";position:absolute;inset:8px;border:1px solid #54eaff27;clip-path:inherit;pointer-events:none}
+.topbar,.bottomline{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#71dff4;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.live{color:var(--green)}.pulse{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:7px;box-shadow:0 0 12px var(--green);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.25;box-shadow:0 0 2px var(--green)}}
+.corner{position:absolute;width:45px;height:45px;border-color:var(--cyan);opacity:.8}
+.c1{top:17px;left:17px;border-top:2px solid;border-left:2px solid}.c2{top:17px;right:17px;border-top:2px solid;border-right:2px solid}.c3{bottom:17px;left:17px;border-bottom:2px solid;border-left:2px solid}.c4{bottom:17px;right:17px;border-bottom:2px solid;border-right:2px solid}
+.header{text-align:center;margin:28px auto 14px;position:relative}
+.kicker{font-size:10px;letter-spacing:5px;color:var(--gold);text-transform:uppercase}
+h1{font-size:clamp(27px,5vw,54px);letter-spacing:clamp(3px,1vw,9px);font-weight:300;margin:10px 0 5px;text-shadow:0 0 22px #47ddff88}
+.subtitle{font-size:11px;color:var(--cyan);letter-spacing:4px}
+.core-wrap{height:150px;display:flex;align-items:center;justify-content:center;position:relative;margin:12px auto 5px}
+.core{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#e9ffff 0 4%,#75edff 7%,#0879a9 18%,#06243a 39%,transparent 65%);filter:drop-shadow(0 0 18px #31dfff)}
+.core:before,.core:after{content:"";position:absolute;border:1px solid #54eaff99;border-radius:50%;inset:-9px;animation:spin 9s linear infinite}
+.core:after{inset:-20px;border-style:dashed;border-color:#ffbf5c88;animation-direction:reverse;animation-duration:15s}
+.core span{font-size:36px;color:white;text-shadow:0 0 18px white}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orbit{position:absolute;width:235px;height:80px;border:1px solid #54eaff55;border-radius:50%;transform:rotate(-22deg);animation:orbit 7s linear infinite}
+.orbit.two{transform:rotate(22deg);border-color:#ffc46a55;animation-direction:reverse;animation-duration:11s}
+@keyframes orbit{to{transform:rotate(338deg)}}
+.readout{position:absolute;font-size:9px;letter-spacing:1.5px;color:#70cfe5;opacity:.8}
+.readout.left{left:4%;top:28px}.readout.right{right:4%;bottom:22px;text-align:right}
+.voice{display:flex;justify-content:center;margin:12px 0 20px}
+button{font-family:inherit;cursor:pointer}
+#voice{padding:11px 18px;background:#082237;color:var(--cyan);border:1px solid #54eaff99;letter-spacing:2px;font-size:10px;box-shadow:0 0 16px #00cfff20;transition:.2s}
+#voice:hover{background:#0c3652;box-shadow:0 0 25px #00cfff55}
+.content{display:grid;grid-template-columns:1fr minmax(220px, .72fr);gap:22px;align-items:stretch}
+.panel{position:relative;border:1px solid #4bdcf65c;background:linear-gradient(135deg,rgba(9,34,52,.78),rgba(4,15,27,.8));padding:20px;box-shadow:inset 0 0 25px #2bcfff08}
+.panel:before{content:"";position:absolute;top:-1px;left:18px;width:70px;height:2px;background:var(--cyan);box-shadow:0 0 9px var(--cyan)}
+.panel-label{font-size:9px;letter-spacing:2.5px;color:var(--cyan);margin-bottom:14px}
+.message{font-size:14px;line-height:1.75;color:#d6e8f1}
+.message strong{color:var(--gold);font-weight:600}
+.data{display:grid;grid-template-columns:1fr;gap:10px}
+.data-card{padding:13px 14px;border:1px solid #54eaff3c;background:#061a2a;position:relative;overflow:hidden}
+.data-card:after{content:"";position:absolute;top:0;bottom:0;left:-45%;width:35%;background:linear-gradient(90deg,transparent,#54eaff14,transparent);animation:sweep 5s linear infinite}
+@keyframes sweep{to{left:130%}}
+.data-card small{display:block;color:#7da6ba;font-size:9px;letter-spacing:2px;margin-bottom:5px}
+.data-card b{font-size:17px;letter-spacing:1px;color:#f4fdff}
+.data-card b.gold{color:var(--gold)}
+.hint{font-size:11px;color:#9db9c9;line-height:1.5;margin:14px 0 0}
+.action-area{text-align:center;margin:24px auto 4px}
+.prompt{color:#8bcde0;font-size:10px;letter-spacing:3px;margin-bottom:16px}
+.actions{height:60px;display:flex;justify-content:center;align-items:center;gap:20px;position:relative}
+#yes{background:linear-gradient(135deg,#ffe0a1,#ffae43);color:#241507;border:1px solid #fff0c4;padding:15px 26px;font-weight:bold;letter-spacing:2px;box-shadow:0 0 20px #ffb64c55;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);transition:.2s}
+#yes:hover{transform:scale(1.06);box-shadow:0 0 30px #ffb64c99}
+#no{background:#102536;color:#aec2cf;border:1px solid #68899a;padding:13px 24px;position:relative;transition:transform .16s ease}
+#feedback{min-height:22px;margin:13px auto 0;color:var(--gold);font-size:11px;letter-spacing:.8px}
+.bottomline{margin-top:26px;padding-top:14px;border-top:1px solid #54eaff26;font-size:8px;color:#5f91a6}
+.boot{position:fixed;z-index:20;inset:0;background:#02070e;display:flex;align-items:center;justify-content:center;padding:25px;transition:opacity .7s,visibility .7s}
+.boot.hide{opacity:0;visibility:hidden}
+.bootbox{width:min(520px,100%);font:12px/2 monospace;color:var(--green);letter-spacing:1px}
+.boottitle{font-size:18px;color:var(--cyan);letter-spacing:4px;margin-bottom:18px}
+.progress{height:3px;background:#163447;margin-top:18px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--cyan);box-shadow:0 0 12px var(--cyan);transition:width 2.2s}
+#enter{margin-top:20px;background:transparent;border:1px solid var(--cyan);color:var(--cyan);padding:12px 20px;letter-spacing:2px}
+#enter:disabled{opacity:.35;cursor:wait}
+.flash{position:fixed;z-index:9;inset:0;background:white;opacity:0;pointer-events:none}
+.flash.go{animation:flash .35s}
+@keyframes flash{30%{opacity:.16}}
+@media(max-width:700px){.hud{min-height:0}.content{grid-template-columns:1fr}.data{grid-template-columns:repeat(3,1fr)}.data-card{padding:11px 8px}.data-card b{font-size:13px}.readout{font-size:7px}.readout.left{left:0}.readout.right{right:0}.bottomline{letter-spacing:1px}}
+@media(max-width:430px){.data{grid-template-columns:1fr}.data-card{padding:12px}.topbar{font-size:8px;letter-spacing:1px}.actions{gap:10px}#yes,#no{padding:13px 17px}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas><div class="scanlines"></div><div class="vignette"></div><div class="flash" id="flash"></div>
+<section class="boot" id="boot">
+ <div class="bootbox">
+  <div class="boottitle">STARK OS // J.A.R.V.I.S.</div>
+  <div id="boottext">Inicializando interfaz del casco...</div>
+  <div>HUD: <span id="bootstatus">CARGANDO</span></div>
+  <div class="progress"><i id="bar"></i></div>
+  <button id="enter" disabled>INICIAR SISTEMA</button>
+ </div>
+</section>
+<div class="app">
+<main class="hud" id="hud">
+ <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+ <div class="topbar"><span>STARK INDUSTRIES // MARK VII HUD</span><span class="live"><i class="pulse"></i>ENLACE ESTABLE</span></div>
+ <header class="header">
+  <div class="kicker">Mensaje privado · Destinataria: Dahiana</div>
+  <h1>INVITACIÓN ESPECIAL</h1>
+  <div class="subtitle">PROTOCOLO: NOCHE DE CINE</div>
+ </header>
+ <div class="core-wrap">
+  <div class="readout left">ARC REACTOR<br>ENERGÍA 100%</div>
+  <div class="orbit"></div><div class="orbit two"></div>
+  <div class="core"><span>✦</span></div>
+  <div class="readout right">ESCANEO COMPLETO<br>OBJETIVO: UNA CITA</div>
+ </div>
+ <div class="voice"><button id="voice">▶ REPRODUCIR MENSAJE DE STARK</button></div>
+ <audio id="starkVoice" preload="auto" src="tony.mp3"></audio>
+ <section class="content">
+  <article class="panel">
+   <div class="panel-label">◈ TRANSMISIÓN ENTRANTE // TONY STARK</div>
+   <div class="message">
+    “Mira, Dahiana Sanclemente, iba a decirte algo brillante sobre termodinámica, pero me aburrí a la mitad. Soy Stark. Acabo de decidir que tu agenda necesita urgente ir a ver <strong>Avengers: Doomsday</strong>. No, espera, no es una pregunta, ya es casi un hecho. Los palomitos los paga Industrias Stark, que para eso tengo dinero de sobra y cero paciencia para regateos. Ponte algo bueno y cáele al cine; yo llevo el ego y la entrada, tú solo no me hagas esperar.”
+   </div>
+  </article>
+  <aside class="panel">
+   <div class="panel-label">◈ DATOS DE LA MISIÓN</div>
+   <div class="data">
+    <div class="data-card"><small>FECHA</small><b>19 DIC</b></div>
+    <div class="data-card"><small>HORA DE INICIO</small><b class="gold">14:00 H</b></div>
+    <div class="data-card"><small>COORDENADAS</small><b>ROYAL FILMS</b></div>
+   </div>
+   <p class="hint">Recomendación de J.A.R.V.I.S.: aceptar la misión aumentará considerablemente la felicidad del señor Stark.</p>
+  </aside>
+ </section>
+ <section class="action-area">
+  <div class="prompt">Dahiana, confirma tu respuesta para cerrar el protocolo</div>
+  <div class="actions"><button id="yes">SÍ, ACEPTO</button><button id="no">NO</button></div>
+  <div id="feedback" role="status" aria-live="polite"></div>
+ </section>
+ <div class="bottomline"><span>J.A.R.V.I.S. // SISTEMA OPERATIVO</span><span>UNA MISIÓN DE DOS · FIN DEL INFORME</span></div>
+</main>
+</div>
+<script>
+const boot=document.getElementById('boot'), enter=document.getElementById('enter'), bar=document.getElementById('bar');
+const boottext=document.getElementById('boottext'), status=document.getElementById('bootstatus');
+setTimeout(()=>bar.style.width='100%',100);
+setTimeout(()=>{boottext.innerHTML='Escaneo biométrico completado.<br>Interfaz de invitación lista.';status.textContent='LISTO';enter.disabled=false;},2300);
+enter.addEventListener('click',()=>{boot.classList.add('hide');document.getElementById('flash').classList.add('go');});
+const audio=document.getElementById('starkVoice'), voice=document.getElementById('voice');
+voice.addEventListener('click',async()=>{try{if(audio.paused){await audio.play();voice.textContent='Ⅱ PAUSAR TRANSMISIÓN';}else{audio.pause();voice.textContent='▶ REPRODUCIR MENSAJE DE STARK';}}catch(e){document.getElementById('feedback').textContent='J.A.R.V.I.S.: error de audio. Intenta reproducirlo otra vez.';}});
+audio.addEventListener('ended',()=>voice.textContent='▶ REPRODUCIR MENSAJE DE STARK');
+const hud=document.getElementById('hud');
+document.addEventListener('pointermove',e=>{if(innerWidth<760)return;const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);hud.style.transform=`perspective(1200px) rotateY(${x*2.8}deg) rotateX(${-y*2.8}deg)`;});
+document.addEventListener('pointerleave',()=>hud.style.transform='');
+const no=document.getElementById('no'), feedback=document.getElementById('feedback');
+const errors=['ERROR 404: respuesta “NO” no encontrada.','J.A.R.V.I.S.: esa opción no está autorizada, señorita.','ALERTA: el sistema detectó un intento de evasión.','FALLO DE PROTOCOLO: seleccione “SÍ, ACEPTO”.','Tony Stark ha bloqueado esta función.'];
+let tries=0;
+function dodge(){const dx=(Math.random()-.5)*Math.min(280,innerWidth*.65),dy=(Math.random()-.5)*100;no.style.transform=`translate(${dx}px,${dy}px)`;feedback.textContent=errors[tries++%errors.length];}
+no.addEventListener('pointerenter',dodge);
+no.addEventListener('touchstart',e=>{e.preventDefault();dodge();},{passive:false});
+no.addEventListener('click',e=>{e.preventDefault();dodge();});
+document.getElementById('yes').addEventListener('click',()=>{feedback.textContent='✓ MISIÓN ACEPTADA. J.A.R.V.I.S. ha registrado tu confirmación. ¡Nos vemos en el cine!';document.getElementById('yes').textContent='MISIÓN ACEPTADA ✓';no.style.display='none';});
+const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');let stars=[];
+function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stars=Array.from({length:Math.min(150,Math.floor(innerWidth/7))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,z:Math.random()*1.7+.3,r:Math.random()*1.3+.2}));}
+function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);for(const s of stars){s.y+=s.z*.18;if(s.y>innerHeight){s.y=0;s.x=Math.random()*innerWidth;}ctx.beginPath();ctx.fillStyle=`rgba(107,220,255,${.18+s.z*.25})`;ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();}requestAnimationFrame(draw);}
+addEventListener('resize',resize);resize();draw();
+</script>
+</body>
+</html>
